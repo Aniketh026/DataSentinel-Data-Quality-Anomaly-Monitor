@@ -1,38 +1,39 @@
 # 🛡️ DataSentinel
-## Data Quality & Anomaly Detection Platform
 
-Working with datasets made me realize that collecting data is only one part of the process. Before using data for analysis or building pipelines, we also need to make sure it is reliable.
+## Data Quality \& Anomaly Detection Platform
 
-That's the idea behind **DataSentinel**.
+DataSentinel is a Python-based data quality monitoring platform designed to detect common data-quality problems and behavioral anomalies in datasets.
 
-DataSentinel is a Python-based data quality monitoring platform that I developed to identify common data quality issues and unusual patterns in customer data.
+The platform analyzes datasets for:
 
-It analyzes datasets for missing values, duplicate records, schema inconsistencies and behavioral anomalies, then presents the results through an interactive Streamlit dashboard.
+* Missing values
+* Duplicate records
+* Schema violations
+* Behavioral anomalies
+* Customer behavior patterns
 
-I built this project to understand how data quality monitoring works in practical data engineering workflows.
+Quality results are stored in a SQLite database and presented through an interactive Streamlit dashboard.
 
-The main goal is simple: identify data problems early, understand their impact and make datasets more reliable for further processing.
-
----
+\---
 
 ## ✨ Features
 
-### 1. Completeness Analysis
+### 1\. Completeness Analysis
 
-DataSentinel checks datasets for missing values and calculates the percentage of available data.
+DataSentinel calculates the percentage of non-missing values in a dataset.
 
 It reports:
 
-- Total rows
-- Total columns
-- Missing values
-- Completeness score
-- Quality status
+* Total rows
+* Total columns
+* Missing values
+* Completeness score
+* Quality status
 
 Example:
 
 ```text
-Dataset: customers_corrupted.csv
+Dataset: customers\\\_corrupted.csv
 Rows: 5,000
 Columns: 7
 Missing values: 500
@@ -40,121 +41,135 @@ Completeness Score: 98.57/100
 Status: WARNING
 ```
 
-### 2. Duplicate Detection
+\---
 
-The duplicate detection module identifies repeated records and calculates the duplicate rate.
+### 2\. Duplicate Detection
+
+The duplicate detection module identifies duplicate records and calculates the duplicate rate.
 
 Example:
 
 ```text
-Dataset: customers_duplicates.csv
+Dataset: customers\\\_duplicates.csv
 Rows: 5,250
 Duplicate rows: 250
 Duplicate rate: 4.76%
 Status: WARNING
 ```
 
-### 3. Schema Validation
+\---
 
-DataSentinel checks whether a dataset follows the expected customer schema.
+### 3\. Schema Validation
 
-It identifies:
+DataSentinel validates datasets against an expected customer schema.
 
-- Expected columns
-- Actual columns
-- Missing columns
-- Unexpected columns
+It checks:
+
+* Expected columns
+* Actual columns
+* Missing columns
+* Unexpected columns
 
 Example:
 
 ```text
-Dataset: customers_schema_broken.csv
+Dataset: customers\\\_schema\\\_broken.csv
 Expected columns: 7
 Actual columns: 6
-Missing columns: ['state']
+Missing columns: \\\['state']
 Status: CRITICAL
 ```
 
-### 4. Behavioral Anomaly Detection
+\---
 
-The anomaly detection module looks for unusual customer behavior using customer-level behavioral features.
+### 4\. Behavioral Anomaly Detection
 
-The system analyzes information such as:
+The anomaly detection module identifies unusual customer behavior using customer-level behavioral features.
 
-- Number of orders
-- Total spending
-- Average order value
+The system analyzes behavioral information such as:
+
+* Number of orders
+* Total spending
+* Average order value
 
 Example:
 
 ```text
-Dataset: customers_anomalies.csv
+Dataset: customers\\\_anomalies.csv
 Rows: 5,000
 Anomaly Rate: 0.80%
 Status: WARNING
 ```
 
-### 5. Feature Engineering
+\---
+
+### 5\. Feature Engineering
 
 DataSentinel creates customer-level behavioral features from customer and order data.
 
 Generated features include:
 
 ```text
-number_of_orders
-total_spent
-average_order_value
+number\\\_of\\\_orders
+total\\\_spent
+average\\\_order\\\_value
 ```
 
 These features are used by the anomaly detection pipeline.
 
-### 6. Issue Simulation
+\---
 
-To test the quality checks, DataSentinel includes scripts that introduce controlled data problems.
+### 6\. Issue Simulation
 
-These scripts can simulate:
+DataSentinel includes controlled data corruption scripts that simulate real-world data quality problems.
 
-- Missing email values
-- Duplicate records
-- Schema changes
-- Artificial behavioral anomalies
+The project can generate:
 
-This helps test whether the detection modules identify known data quality problems.
+* Missing email values
+* Duplicate records
+* Schema changes
+* Artificial behavioral anomalies
 
-### 7. SQLite Reporting Database
+This allows the detection modules to be tested against known problems.
 
-DataSentinel uses SQLite to store quality reports.
+\---
+
+### 7\. SQLite Reporting Database
+
+Quality reports are stored in a SQLite database.
 
 The reporting layer records information such as:
 
-- Dataset name
-- Report date
-- Overall status
-- Quality metrics
+* Dataset name
+* Report date
+* Overall status
+* Quality metrics
 
-This provides a way to maintain and display previous quality reports.
+This allows previous quality reports to be displayed in the dashboard.
 
-### 8. Interactive Streamlit Dashboard
+\---
 
-The Streamlit dashboard provides a visual interface for exploring dataset quality.
+### 8\. Interactive Streamlit Dashboard
 
-It displays:
+The Streamlit dashboard provides a visual interface for exploring data quality.
 
-- Number of reports generated
-- Latest report
-- Overall quality status
-- Report date
-- Dataset quality score
-- Completeness
-- Duplicate rate
-- Schema status
-- Anomaly rate
-- Quality metrics
-- Dataset information
+The dashboard displays:
 
-Users can select different datasets and explore their quality results through the dashboard.
+* Number of reports generated
+* Latest report
+* Overall quality status
+* Report date
+* Dataset quality score
+* Completeness
+* Duplicate rate
+* Schema status
+* Anomaly rate
+* Quality metrics
+* Dataset information
 
----
+Users can select different datasets and inspect their quality results interactively.
+
+\---
 
 ## 🏗️ Project Architecture
 
@@ -169,11 +184,11 @@ DataSentinel/
 │   │   └── customer and transaction datasets
 │   │
 │   └── processed/
-│       ├── customer_features.csv
-│       ├── customers_anomalies.csv
-│       ├── customers_corrupted.csv
-│       ├── customers_duplicates.csv
-│       └── customers_schema_broken.csv
+│       ├── customer\\\_features.csv
+│       ├── customers\\\_anomalies.csv
+│       ├── customers\\\_corrupted.csv
+│       ├── customers\\\_duplicates.csv
+│       └── customers\\\_schema\\\_broken.csv
 │
 ├── database/
 │   └── database.py
@@ -182,108 +197,98 @@ DataSentinel/
 │   ├── anomaly/
 │   │   ├── detector.py
 │   │   ├── features.py
-│   │   └── inject_anomalies.py
+│   │   └── inject\\\_anomalies.py
 │   │
 │   ├── ingestion/
-│   │   └── generate_data.py
+│   │   └── generate\\\_data.py
 │   │
 │   ├── quality/
 │   │   ├── completeness.py
 │   │   ├── duplicates.py
-│   │   ├── inject_issues.py
+│   │   ├── inject\\\_issues.py
 │   │   └── schema.py
 │   │
 │   └── reporting/
-│       └── quality_report.py
+│       └── quality\\\_report.py
 │
 ├── .gitignore
-├── requirements.txt
 └── README.md
 ```
 
----
+\---
 
 ## 🔄 DataSentinel Workflow
 
-The project follows a simple data quality monitoring workflow:
-
-1. Load raw customer and transaction datasets.
-2. Analyze completeness, duplicates and schema consistency.
-3. Generate customer-level behavioral features.
-4. Detect unusual customer behavior.
-5. Store quality results in SQLite.
-6. Display the results through the Streamlit dashboard.
-
 ```text
-             ┌──────────────────┐
-             │   Raw Datasets   │
-             └────────┬─────────┘
-                      │
-                      ▼
-             ┌──────────────────┐
-             │ Quality Analysis │
-             └────────┬─────────┘
-                      │
-          ┌───────────┼───────────┐
-          ▼           ▼           ▼
-     Completeness  Duplicates   Schema
-          │           │           │
-          └───────────┼───────────┘
-                      │
-                      ▼
-             ┌──────────────────┐
-             │ Feature Creation │
-             └────────┬─────────┘
-                      │
-                      ▼
-             ┌──────────────────┐
-             │ Anomaly Detection│
-             └────────┬─────────┘
-                      │
-                      ▼
-             ┌──────────────────┐
-             │ SQLite Reporting │
-             └────────┬─────────┘
-                      │
-                      ▼
-             ┌──────────────────┐
-             │    Streamlit     │
-             │    Dashboard     │
-             └──────────────────┘
+                 ┌──────────────────┐
+                 │   Raw Datasets   │
+                 └────────┬─────────┘
+                          │
+                          ▼
+                 ┌──────────────────┐
+                 │ Quality Analysis │
+                 └────────┬─────────┘
+                          │
+             ┌────────────┼────────────┐
+             ▼            ▼            ▼
+       Completeness   Duplicates     Schema
+             │            │            │
+             └────────────┼────────────┘
+                          │
+                          ▼
+                 ┌──────────────────┐
+                 │ Feature Creation │
+                 └────────┬─────────┘
+                          │
+                          ▼
+                 ┌──────────────────┐
+                 │ Anomaly Detection│
+                 └────────┬─────────┘
+                          │
+                          ▼
+                 ┌──────────────────┐
+                 │ SQLite Reporting │
+                 └────────┬─────────┘
+                          │
+                          ▼
+                 ┌──────────────────┐
+                 │    Streamlit     │
+                 │    Dashboard     │
+                 └──────────────────┘
 ```
 
----
+\---
 
 ## 🛠️ Technologies Used
 
-| Technology | Purpose |
-|---|---|
-| Python | Core application and analysis |
-| Pandas | Data processing and analysis |
-| SQLite | Quality report storage |
-| Streamlit | Interactive dashboard |
-| NumPy | Numerical analysis |
-| Pathlib | File and directory management |
-| Git | Version control |
-| GitHub | Source code hosting |
+|Technology|Purpose|
+|-|-|
+|Python|Core application and analysis|
+|Pandas|Data processing and analysis|
+|SQLite|Quality report storage|
+|Streamlit|Interactive dashboard|
+|NumPy|Numerical analysis and anomaly detection|
+|Pathlib|Project file and path management|
+|Git|Version control|
+|GitHub|Source code hosting|
 
----
+\---
 
 ## 📊 Example Quality Results
 
-DataSentinel was tested using intentionally corrupted datasets to check whether the quality modules identify known data problems.
+DataSentinel was tested using intentionally corrupted datasets to verify that each quality check correctly identifies known issues.
 
-| Dataset | Test | Result |
-|---|---|---|
-| `customers_corrupted.csv` | Missing values | 🟡 Warning |
-| `customers_duplicates.csv` | Duplicate records | 🟡 Warning |
-| `customers_schema_broken.csv` | Schema violation | 🔴 Critical |
-| `customers_anomalies.csv` | Behavioral anomalies | 🟡 Warning |
+|Dataset|Test|Result|
+|-|-|-|
+|`customers\\\_corrupted.csv`|Missing values|🟡 Warning|
+|`customers\\\_duplicates.csv`|Duplicate records|🟡 Warning|
+|`customers\\\_schema\\\_broken.csv`|Schema violation|🔴 Critical|
+|`customers\\\_anomalies.csv`|Behavioral anomalies|🟡 Warning|
 
 ### Completeness Test
 
 ```text
-Dataset: customers_corrupted.csv
+Dataset: customers\\\_corrupted.csv
 Rows: 5,000
 Columns: 7
 Completeness: 98.57%
@@ -293,7 +298,7 @@ Status: WARNING
 ### Duplicate Test
 
 ```text
-Dataset: customers_duplicates.csv
+Dataset: customers\\\_duplicates.csv
 Rows: 5,250
 Duplicate rows: 250
 Duplicate rate: 4.76%
@@ -303,59 +308,47 @@ Status: WARNING
 ### Schema Test
 
 ```text
-Dataset: customers_schema_broken.csv
+Dataset: customers\\\_schema\\\_broken.csv
 Expected columns: 7
 Actual columns: 6
-Missing columns: ['state']
+Missing columns: \\\['state']
 Status: CRITICAL
 ```
 
 ### Anomaly Test
 
 ```text
-Dataset: customers_anomalies.csv
+Dataset: customers\\\_anomalies.csv
 Rows: 5,000
 Anomaly rate: 0.80%
 Status: WARNING
 ```
 
----
+\---
 
-## 🚀 Getting Started
+### 1\. Create a Virtual Environment
 
-Follow these steps to run DataSentinel locally.
-
-### 1. Clone the Repository
-
-```bash
-git clone https://github.com/Aniketh026/DataSentinel.git
-```
-
-Navigate to the project directory:
-
-```bash
-cd DataSentinel
-```
-
-### 2. Create a Virtual Environment
+Windows:
 
 ```bash
 python -m venv .venv
 ```
 
-Activate it on Windows:
+Activate the environment:
 
 ```powershell
-.venv\Scripts\Activate.ps1
+.venv\\\\Scripts\\\\Activate.ps1
 ```
 
-### 3. Install Dependencies
+### 2\. Install Dependencies
 
 ```bash
-pip install -r requirements.txt
+pip install pandas numpy streamlit
 ```
 
-### 4. Run the Streamlit Dashboard
+### 3\. Run the Streamlit Dashboard
+
+From the project root:
 
 ```bash
 python -m streamlit run dashboard/app.py
@@ -363,13 +356,11 @@ python -m streamlit run dashboard/app.py
 
 The dashboard will open locally in your browser.
 
----
+\---
 
 ## 🧪 Running the Quality Checks
 
-Run individual modules from the project root.
-
-### Completeness Analysis
+### Completeness
 
 ```bash
 python src/quality/completeness.py
@@ -402,53 +393,53 @@ python src/anomaly/features.py
 ### Quality Reporting
 
 ```bash
-python src/reporting/quality_report.py
+python src/reporting/quality\\\_report.py
 ```
 
----
+\---
 
 ## 🎯 Project Goals
 
-I developed DataSentinel to explore how data quality monitoring can be included in practical data processing workflows.
+DataSentinel was designed to demonstrate how automated data-quality monitoring can be incorporated into a data-processing workflow.
 
 The project focuses on:
 
-- Identifying data quality issues
-- Automating quality validation
-- Detecting unusual customer behavior
-- Calculating data quality scores
-- Maintaining quality reports
-- Visualizing dataset health
+* Automated quality validation
+* Reproducible issue detection
+* Data-quality scoring
+* Behavioral anomaly identification
+* Persistent quality reporting
+* Interactive data visualization
 
----
+\---
 
 ## 🔮 Future Improvements
 
-There are several features I would like to add as the project develops:
+Potential future improvements include:
 
-- PDF and CSV quality report downloads
-- Automated data cleaning
-- Scheduled dataset monitoring
-- Email or Slack alerts for critical issues
-- Additional anomaly detection techniques
-- Machine learning-based data quality prediction
-- REST API integration
-- Cloud deployment
-- Historical quality trend visualization
+* Automated scheduled dataset monitoring
+* Email or Slack alerts for critical quality issues
+* Additional anomaly detection algorithms
+* Machine-learning-based data-quality prediction
+* REST API integration
+* Cloud deployment
+* Historical quality trend visualization
+* Automated data remediation
 
----
+\---
 
-## 👨‍💻 Author
+## 👩‍💻 Author
 
-**Aniketh Reddy**
+Aniketh Reddy
 
-B.Tech – Computer Science and Engineering  
-Lovely Professional University, Punjab, India
+BTech Computer Science  
+University of North Texas
 
-GitHub: [Aniketh026](https://github.com/Aniketh026)
+GitHub: https://github.com/Aniketh026
 
----
+\---
 
 ## 📄 License
 
 This project is intended for educational and portfolio purposes.
+
