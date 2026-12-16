@@ -433,7 +433,7 @@ Potential future improvements include:
 Aniketh Reddy
 
 BTech Computer Science  
-University of North Texas
+Lovely Professional University
 
 GitHub: https://github.com/Aniketh026
 
